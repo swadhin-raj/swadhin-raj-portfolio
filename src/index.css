@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   SWADHIN RAJ // AI NEURAL INTERFACE DESIGN TOKENS
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #060b17;
+  --bg-secondary: #0b1324;
+  --bg-elevated: #101b32;
+  --bg-glass: rgba(12, 21, 39, 0.78);
+  --bg-glass-strong: rgba(10, 18, 34, 0.92);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-primary: #00e5ff;
+  --accent-secondary: #3b82f6;
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #10b981;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(0, 229, 255, 0.32);
+  --grid-line: rgba(56, 189, 248, 0.045);
+
+  --shadow-card: 0 18px 45px -18px rgba(2, 6, 23, 0.75);
+  --shadow-accent: 0 0 0 1px rgba(0, 229, 255, 0.24), 0 16px 36px -14px rgba(0, 229, 255, 0.16);
+  --badge-bg: rgba(0, 229, 255, 0.08);
+  --badge-border: rgba(0, 229, 255, 0.24);
+  --badge-text: #67e8f9;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #eef3f9;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+
+  --text-primary: #0b1324;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #1d4ed8;
+  --accent-secondary: #0284c7;
+  --accent-violet: #6d28d9;
+  --accent-emerald: #047857;
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-accent: rgba(29, 78, 216, 0.3);
+  --grid-line: rgba(15, 23, 42, 0.045);
+
+  --shadow-card: 0 16px 38px -18px rgba(15, 23, 42, 0.14);
+  --shadow-accent: 0 0 0 1px rgba(29, 78, 216, 0.22), 0 16px 32px -14px rgba(29, 78, 216, 0.14);
+  --badge-bg: rgba(29, 78, 216, 0.07);
+  --badge-border: rgba(29, 78, 216, 0.22);
+  --badge-text: #1e40af;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 280ms ease, color 280ms ease;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #040914;
+  }
+}
+
+/* ==========================================================================
+   ARCHITECTURAL SURFACES & SUBTLE GRID PATTERNS
+   ========================================================================== */
+.neural-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.surface-panel {
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 280ms ease,
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease;
+}
+
+.surface-panel-interactive:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 280ms ease,
+    border-color 240ms ease,
+    box-shadow 260ms ease;
+}
+
+.tech-pill {
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-text);
+}
+
+/* Animated hairline sweep border for interactive cards */
+.animated-border-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    var(--accent-primary) 50%,
+    var(--accent-violet) 70%,
+    transparent 85%
+  );
+  background-size: 220% 220%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.animated-border-card:hover::before,
+.animated-border-card:focus-within::before {
+  opacity: 0.78;
+  animation: borderSweep 2.8s linear infinite;
+}
+
+@keyframes borderSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animated-border-card:hover::before,
+  .animated-border-card:focus-within::before {
+    animation: none;
+  }
+}

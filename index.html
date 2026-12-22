@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Swadhin Raj | AI/ML Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Swadhin Raj — AI/ML Engineer and Computer Science (AI & ML) undergraduate building intelligent systems, exploring Generative AI, and developing secure, scalable technology solutions."
+    />
+    <meta
+      name="keywords"
+      content="Swadhin Raj, AI/ML Engineer, Machine Learning, Generative AI, Cybersecurity, PyTorch, Scikit-learn, GEC Jamui, EduPredict AI, VisionX"
+    />
+    <meta name="author" content="Swadhin Raj" />
+    <meta name="theme-color" content="#060B17" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Swadhin Raj | AI/ML Engineer" />
+    <meta
+      property="og:description"
+      content="Building Intelligent Systems. Securing Digital Experiences. Interactive AI research and engineering workspace of Swadhin Raj."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash on initial load -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('swadhin-raj-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
