@@ -1,47 +1,32 @@
 import { motion } from 'framer-motion';
 
 interface SectionHeaderProps {
-  index: string;
   eyebrow: string;
   title: string;
-  subtitle: string;
-  align?: 'left' | 'center';
+  description?: string;
 }
 
-export function SectionHeader({
-  index,
-  eyebrow,
-  title,
-  subtitle,
-  align = 'left',
-}: SectionHeaderProps) {
-  const isCentered = align === 'center';
-
+export function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={isCentered ? 'mx-auto mb-12 max-w-2xl text-center' : 'mb-12 max-w-2xl'}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      className="mb-12 max-w-2xl"
     >
-      <div
-        className={`mb-3 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-3.5 py-1 text-xs font-medium tracking-wider uppercase ${
-          isCentered ? 'justify-center' : ''
-        }`}
-      >
-        <span className="font-mono-tech text-[var(--accent-primary)]">{index}</span>
-        <span className="h-1 w-1 rounded-full bg-[var(--accent-violet)]" aria-hidden="true" />
-        <span className="font-mono-tech text-[var(--text-secondary)]">{eyebrow}</span>
+      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-3 py-1">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+        <span className="font-mono text-xs font-medium uppercase tracking-widest text-[#38BDF8]">
+          {eyebrow}
+        </span>
       </div>
-
-      <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
+      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
         {title}
       </h2>
-
-      <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-        {subtitle}
-      </p>
+      {description ? (
+        <p className="mt-3 text-base leading-relaxed text-[#A1A1AA]">{description}</p>
+      ) : null}
     </motion.div>
   );
 }

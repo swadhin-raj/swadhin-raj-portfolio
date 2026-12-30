@@ -1,390 +1,268 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, MapPin, Send, Sparkles, Terminal } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowUpRight,
-  BrainCircuit,
-  Cpu,
-  FileDown,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
-import { profileData } from '../data/profile';
-import { useReducedMotionPreference } from '../hooks/useReducedMotion';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
-import { NeuralCanvas } from './NeuralCanvas';
+  portfolioData,
+  type PlaceholderDialogInfo,
+  type SocialLinkConfig,
+} from '../data/portfolio';
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from './BrandIcons';
+import { ParticleCanvas } from './ParticleCanvas';
 
-export function Hero() {
-  const reducedMotion = useReducedMotionPreference();
+interface HeroProps {
+  onOpenPlaceholder: (info: PlaceholderDialogInfo) => void;
+}
 
-  const scrollToSection = (id: string) => {
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const TYPING_TARGET = portfolioData.identity.typingRoles.join(' | ');
+
+export function Hero({ onOpenPlaceholder }: HeroProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const [typedLength, setTypedLength] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const visibleLength = prefersReducedMotion ? TYPING_TARGET.length : typedLength;
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      return;
     }
+
+    let timeoutId = 0;
+
+    if (!isDeleting && typedLength < TYPING_TARGET.length) {
+      timeoutId = window.setTimeout(() => setTypedLength((len) => len + 1), 65);
+    } else if (!isDeleting && typedLength === TYPING_TARGET.length) {
+      timeoutId = window.setTimeout(() => setIsDeleting(true), 2400);
+    } else if (isDeleting && typedLength > 0) {
+      timeoutId = window.setTimeout(() => setTypedLength((len) => len - 1), 32);
+    } else {
+      timeoutId = window.setTimeout(() => setIsDeleting(false), 380);
+    }
+
+    return () => window.clearTimeout(timeoutId);
+  }, [typedLength, isDeleting, prefersReducedMotion]);
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  const renderSocialButton = (social: SocialLinkConfig, IconComponent: typeof GitHubIcon) => {
+    if (social.url) {
+      return (
+        <a
+          key={social.label}
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.label}
+          className="group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#11131A] px-3.5 py-2 text-xs font-medium text-[#A1A1AA] transition hover:border-[#38BDF8]/50 hover:text-white"
+        >
+          <IconComponent className="h-4 w-4 text-[#38BDF8] transition-transform group-hover:scale-110" />
+          <span>{social.label}</span>
+        </a>
+      );
+    }
+
+    return (
+      <button
+        key={social.label}
+        type="button"
+        onClick={() =>
+          onOpenPlaceholder({
+            title: `${social.label} Link Placeholder`,
+            message:
+              social.placeholderNote ||
+              `Your ${social.label} profile URL is not added yet.`,
+            configHint: `shared/portfolioData.json -> contact.${social.label.toLowerCase()}.url`,
+          })
+        }
+        aria-label={`${social.label} (Placeholder)`}
+        className="inline-flex items-center gap-2 rounded-xl border border-dashed border-white/15 bg-[#11131A]/70 px-3.5 py-2 text-xs font-medium text-[#A1A1AA] transition hover:border-[#8B5CF6]/50 hover:text-white"
+      >
+        <IconComponent className="h-4 w-4 text-[#8B5CF6]" />
+        <span>{social.label}</span>
+        <span className="rounded bg-white/8 px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+          Soon
+        </span>
+      </button>
+    );
+  };
+
+  const { identity, contact } = portfolioData;
 
   return (
     <section
-      id="hero"
-      className="neural-grid-bg relative flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12"
+      id="home"
+      className="bg-grid-surface relative overflow-hidden border-b border-white/8 py-20 sm:py-28"
     >
-      <NeuralCanvas />
+      <ParticleCanvas />
 
+      {/* Subtle ambient accent radial blurs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgba(0,229,255,0.08),transparent_48%),radial-gradient(circle_at_20%_80%,rgba(139,92,246,0.07),transparent_45%)]"
+        className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-[#8B5CF6]/18 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#38BDF8]/15 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Identity & Pitch */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--bg-glass)] px-3.5 py-1.5 backdrop-blur-md"
-            >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
-              <span className="font-mono-tech text-[11px] font-medium tracking-wider text-[var(--accent-primary)] uppercase sm:text-xs">
-                AI/ML Engineer
-              </span>
-              <span className="hidden text-[var(--text-muted)] sm:inline" aria-hidden="true">
-                •
-              </span>
-              <span className="hidden font-mono-tech text-xs text-[var(--text-secondary)] sm:inline">
-                Generative AI &amp; Cybersecurity
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] uppercase sm:text-6xl lg:text-7xl lg:leading-[1.03]"
-            >
-              {profileData.name}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 font-display text-xl font-semibold tracking-tight text-[var(--accent-primary)] sm:text-2xl lg:text-[1.75rem]"
-            >
-              {profileData.tagline}
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
-            >
-              {profileData.introduction}
-            </motion.p>
-
-            {/* Verified Academic Context Strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)] sm:text-sm"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
-                {profileData.academicInstitution}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <BrainCircuit className="h-3.5 w-3.5 text-[var(--accent-violet)]" aria-hidden="true" />
-                {profileData.degree}
-              </span>
-            </motion.div>
-
-            {/* Action Controls */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.36 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <button
-                type="button"
-                onClick={() => scrollToSection('projects')}
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-              >
-                View Projects
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => scrollToSection('neural-map')}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-primary)]"
-              >
-                Explore Neural Map
-              </button>
-
-              {profileData.resumeUrl && (
-                <a
-                  href={profileData.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-accent)] bg-[var(--badge-bg)] px-5 py-3 text-sm font-semibold text-[var(--badge-text)] transition-transform hover:-translate-y-0.5"
-                >
-                  <FileDown className="h-4 w-4" aria-hidden="true" />
-                  Download Resume
-                </a>
-              )}
-
-              <a
-                href={profileData.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
-              >
-                <GitHubIcon className="h-4 w-4" />
-                GitHub
-              </a>
-
-              {profileData.linkedinUrl && (
-                <a
-                  href={profileData.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                  LinkedIn
-                </a>
-              )}
-            </motion.div>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        {/* Left Identity Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="lg:col-span-7"
+        >
+          <div className="mb-5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border border-white/10 bg-[#11131A]/90 px-3.5 py-1.5 sm:rounded-full">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-[#38BDF8]">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              {identity.title}
+            </span>
+            <span className="hidden text-white/20 sm:inline">•</span>
+            <span className="flex items-center gap-1 text-xs text-[#A1A1AA]">
+              <MapPin className="h-3 w-3 shrink-0 text-[#8B5CF6]" />
+              {identity.location}
+            </span>
           </div>
 
-          {/* Right Composition: Portrait (when supplied) OR Neural Interface Core */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="surface-panel relative mx-auto max-w-md rounded-3xl p-6 sm:p-7">
-              <div className="mb-5 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-emerald)]" />
-                  <span className="font-mono-tech text-[11px] tracking-wider text-[var(--text-secondary)] uppercase">
-                    NEURAL WORKSPACE // ACTIVE
-                  </span>
-                </div>
-                <span className="font-mono-tech text-[11px] text-[var(--accent-primary)]">
-                  {profileData.academicPeriod}
-                </span>
+          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {identity.headline}
+          </h1>
+
+          {/* Typing Role Bar */}
+          <div className="mt-5 flex min-h-[2.25rem] items-center gap-2.5 font-mono text-base sm:text-lg">
+            <Terminal className="h-4 w-4 shrink-0 text-[#8B5CF6]" />
+            <span className="bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] bg-clip-text font-semibold text-transparent">
+              {TYPING_TARGET.slice(0, visibleLength)}
+            </span>
+            <span
+              aria-hidden="true"
+              className="inline-block h-5 w-0.5 animate-pulse bg-[#38BDF8]"
+            />
+            <span className="sr-only">{TYPING_TARGET}</span>
+          </div>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+            {identity.shortIntro}
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <motion.button
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              type="button"
+              onClick={() => scrollTo('projects')}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6366F1] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(139,92,246,0.65)] transition hover:brightness-110"
+            >
+              <span>View Projects</span>
+              <ArrowRight className="h-4 w-4" />
+            </motion.button>
+
+            <motion.button
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#11131A] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#38BDF8]/60 hover:bg-[#11131A]/80"
+            >
+              <Send className="h-4 w-4 text-[#38BDF8]" />
+              <span>Let&apos;s Connect</span>
+            </motion.button>
+          </div>
+
+          {/* Social Links */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {renderSocialButton(contact.github, GitHubIcon)}
+            {renderSocialButton(contact.linkedin, LinkedInIcon)}
+            {renderSocialButton(contact.instagram, InstagramIcon)}
+          </div>
+        </motion.div>
+
+        {/* Right Glowing Profile Visual Column */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
+          className="flex justify-center lg:col-span-5 lg:justify-end"
+        >
+          <div className="relative w-full max-w-sm">
+            {/* Animated outer glowing ring */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-1 rounded-[28px] bg-gradient-to-tr from-[#8B5CF6] via-[#38BDF8]/70 to-[#8B5CF6] opacity-75 blur-lg"
+            />
+            <div className="relative rounded-[26px] border border-white/15 bg-[#11131A] p-3 shadow-2xl">
+              <div className="relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-white/10 bg-[#08090D]">
+                {identity.avatarUrl ? (
+                  <img
+                    src={identity.avatarUrl}
+                    alt={`${identity.name} profile portrait`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-between p-6 text-center">
+                    <div className="flex w-full items-center justify-between">
+                      <span className="rounded-md border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#C4B5FD]">
+                        Portrait Placeholder
+                      </span>
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" />
+                    </div>
+
+                    <div className="relative flex flex-col items-center">
+                      <div className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#38BDF8]/50 bg-gradient-to-br from-[#8B5CF6]/25 to-[#38BDF8]/15 shadow-[0_0_40px_-8px_rgba(56,189,248,0.55)]">
+                        <span className="text-4xl font-extrabold tracking-tight text-white">
+                          {identity.brandMark}
+                        </span>
+                      </div>
+                      <p className="mt-4 text-sm font-semibold text-white">{identity.name}</p>
+                      <p className="mt-1 text-xs text-[#A1A1AA]">
+                        B.Tech CSE (AI &amp; ML) • GEC Jamui
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenPlaceholder({
+                          title: 'Profile Image Slot',
+                          message: identity.avatarPlaceholderNote,
+                          configHint: 'shared/portfolioData.json -> identity.avatarUrl',
+                        })
+                      }
+                      className="w-full rounded-xl border border-white/10 bg-[#11131A] px-3 py-2 font-mono text-[11px] text-[#A1A1AA] transition hover:border-[#8B5CF6]/50 hover:text-white"
+                    >
+                      Configure portrait image →
+                    </button>
+                  </div>
+                )}
               </div>
 
-              {profileData.portraitUrl ? (
-                <div className="relative overflow-hidden rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-secondary)]">
-                  <img
-                    src={profileData.portraitUrl}
-                    alt={`${profileData.name} — ${profileData.title}`}
-                    className="aspect-[4/5] w-full object-cover object-top"
-                  />
+              {/* Compact Profile Telemetry Strip */}
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-white/8 bg-[#08090D] p-3">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA]">
+                    Internship
+                  </p>
+                  <p className="mt-0.5 truncate text-xs font-semibold text-white">
+                    InternMitra Pvt. Ltd.
+                  </p>
                 </div>
-              ) : (
-                <div className="relative flex aspect-[4/3.6] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6">
-                  <svg
-                    viewBox="0 0 280 240"
-                    className="h-full w-full max-w-[280px]"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="140"
-                      cy="120"
-                      r="94"
-                      fill="none"
-                      stroke="var(--border-subtle)"
-                      strokeDasharray="4 6"
-                      strokeWidth="1.2"
-                    />
-                    <circle
-                      cx="140"
-                      cy="120"
-                      r="68"
-                      fill="none"
-                      stroke="var(--accent-primary)"
-                      strokeOpacity="0.4"
-                      strokeDasharray="16 10"
-                      strokeWidth="1.5"
-                    >
-                      {!reducedMotion && (
-                        <animateTransform
-                          attributeName="transform"
-                          type="rotate"
-                          from="0 140 120"
-                          to="360 140 120"
-                          dur="28s"
-                          repeatCount="indefinite"
-                        />
-                      )}
-                    </circle>
-                    <circle
-                      cx="140"
-                      cy="120"
-                      r="44"
-                      fill="none"
-                      stroke="var(--accent-violet)"
-                      strokeOpacity="0.48"
-                      strokeDasharray="10 6"
-                      strokeWidth="1.3"
-                    >
-                      {!reducedMotion && (
-                        <animateTransform
-                          attributeName="transform"
-                          type="rotate"
-                          from="360 140 120"
-                          to="0 140 120"
-                          dur="20s"
-                          repeatCount="indefinite"
-                        />
-                      )}
-                    </circle>
-
-                    <line
-                      x1="140"
-                      y1="120"
-                      x2="72"
-                      y2="52"
-                      stroke="var(--accent-primary)"
-                      strokeOpacity="0.4"
-                      strokeWidth="1.2"
-                    />
-                    <line
-                      x1="140"
-                      y1="120"
-                      x2="212"
-                      y2="58"
-                      stroke="var(--accent-violet)"
-                      strokeOpacity="0.4"
-                      strokeWidth="1.2"
-                    />
-                    <line
-                      x1="140"
-                      y1="120"
-                      x2="66"
-                      y2="184"
-                      stroke="var(--accent-secondary)"
-                      strokeOpacity="0.4"
-                      strokeWidth="1.2"
-                    />
-                    <line
-                      x1="140"
-                      y1="120"
-                      x2="210"
-                      y2="186"
-                      stroke="var(--accent-emerald)"
-                      strokeOpacity="0.4"
-                      strokeWidth="1.2"
-                    />
-
-                    <circle cx="72" cy="52" r="5" fill="var(--accent-primary)" />
-                    <circle cx="212" cy="58" r="5" fill="var(--accent-violet)" />
-                    <circle cx="66" cy="184" r="5" fill="var(--accent-secondary)" />
-                    <circle cx="210" cy="186" r="5" fill="var(--accent-emerald)" />
-
-                    <circle
-                      cx="140"
-                      cy="120"
-                      r="26"
-                      fill="var(--bg-elevated)"
-                      stroke="var(--accent-primary)"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x="140"
-                      y="126"
-                      textAnchor="middle"
-                      fill="var(--text-primary)"
-                      fontSize="16"
-                      fontWeight="700"
-                      fontFamily="Space Grotesk, sans-serif"
-                      letterSpacing="1.5"
-                    >
-                      {profileData.monogram}
-                    </text>
-                  </svg>
-
-                  <div className="pointer-events-none absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
-                    <BrainCircuit className="h-3 w-3 text-[var(--accent-primary)]" />
-                    AI / ML
-                  </div>
-                  <div className="pointer-events-none absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
-                    <Sparkles className="h-3 w-3 text-[var(--accent-violet)]" />
-                    Gen AI
-                  </div>
-                  <div className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
-                    <Cpu className="h-3 w-3 text-[var(--accent-secondary)]" />
-                    Engineering
-                  </div>
-                  <div className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)]">
-                    <ShieldCheck className="h-3 w-3 text-[var(--accent-emerald)]" />
-                    Security
-                  </div>
-                </div>
-              )}
-
-              <div className="mt-5 grid grid-cols-3 gap-2.5">
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3">
-                  <div className="font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    Track
-                  </div>
-                  <div className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                    CSE (AI &amp; ML)
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3">
-                  <div className="font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    Semester
-                  </div>
-                  <div className="mt-1 text-xs font-semibold text-[var(--text-primary)]">
-                    {profileData.currentSemester}
-                  </div>
-                </div>
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3">
-                  <div className="font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    CGPA
-                  </div>
-                  <div className="mt-1 font-mono-tech text-xs font-semibold text-[var(--accent-primary)]">
-                    {profileData.currentCgpa}
-                  </div>
+                <div className="rounded-xl border border-white/8 bg-[#08090D] p-3">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#A1A1AA]">
+                    Leadership
+                  </p>
+                  <p className="mt-0.5 truncate text-xs font-semibold text-[#38BDF8]">
+                    Media Lead • IGNITE
+                  </p>
                 </div>
               </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.5 }}
-        className="relative z-10 mt-8 flex justify-center"
-      >
-        <button
-          type="button"
-          onClick={() => scrollToSection('about')}
-          aria-label="Scroll to About Me section"
-          className="group inline-flex flex-col items-center gap-2 text-xs font-medium tracking-widest text-[var(--text-secondary)] uppercase transition-colors hover:text-[var(--accent-primary)]"
-        >
-          <span className="font-mono-tech text-[10px]">Scroll to explore</span>
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] group-hover:border-[var(--border-accent)]"
-          >
-            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </motion.span>
-        </button>
-      </motion.div>
     </section>
   );
 }

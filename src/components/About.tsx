@@ -1,188 +1,119 @@
 import { motion } from 'framer-motion';
-import { Award, BookOpen, Compass, Cpu, GraduationCap, MapPin, Shield } from 'lucide-react';
-import { profileData } from '../data/profile';
+import { Award, Briefcase, Cpu, GraduationCap, MapPin } from 'lucide-react';
+import { portfolioData } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 
-const ACCENT_MAP = {
-  cyan: {
-    border: 'border-cyan-500/25',
-    iconBg: 'bg-cyan-500/10 text-[var(--accent-primary)]',
+const PROFILE_CARDS = [
+  {
+    icon: GraduationCap,
+    label: 'Degree',
+    value: 'B.Tech CSE (AI & ML)',
+    sub: 'Government Engineering College Jamui',
+    accent: 'text-[#38BDF8]',
   },
-  violet: {
-    border: 'border-violet-500/25',
-    iconBg: 'bg-violet-500/10 text-[var(--accent-violet)]',
+  {
+    icon: Cpu,
+    label: 'University',
+    value: 'Bihar Engineering University',
+    sub: '4th Semester • CGPA 7.78',
+    accent: 'text-[#8B5CF6]',
   },
-  emerald: {
-    border: 'border-emerald-500/25',
-    iconBg: 'bg-emerald-500/10 text-[var(--accent-emerald)]',
+  {
+    icon: Briefcase,
+    label: 'Internship',
+    value: 'InternMitra Pvt. Ltd.',
+    sub: 'Industry Software Exposure',
+    accent: 'text-[#38BDF8]',
   },
-  blue: {
-    border: 'border-blue-500/25',
-    iconBg: 'bg-blue-500/10 text-[var(--accent-secondary)]',
+  {
+    icon: Award,
+    label: 'Campus Leadership',
+    value: 'Media Lead — IGNITE Club',
+    sub: 'Government Engineering College Jamui',
+    accent: 'text-[#8B5CF6]',
   },
-} as const;
+] as const;
 
 export function About() {
+  const { identity } = portfolioData;
+
   return (
-    <section id="about" className="relative py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="about" className="scroll-mt-20 border-b border-white/8 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="01"
-          eyebrow="IDENTITY & ENGINEERING PROFILE"
-          title="Where Intelligent Modeling Meets Secure Architecture."
-          subtitle="Academic background, technical direction, and the engineering philosophy shaping my work."
+          eyebrow="About Me"
+          title="Engineering Mindset. Academic Focus."
+          description="Combining full-stack software fundamentals with an undergraduate specialization in Artificial Intelligence & Machine Learning."
         />
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Identity Card */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left Narrative Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="surface-panel rounded-3xl p-6 sm:p-7 lg:col-span-5"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45 }}
+            className="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-7"
           >
-            {profileData.portraitUrl ? (
-              <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-                <img
-                  src={profileData.portraitUrl}
-                  alt={`${profileData.name} engineering portrait`}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover object-top"
-                />
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#A1A1AA]">
+                <MapPin className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <span>{identity.location}</span>
               </div>
-            ) : (
-              <div className="mb-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--badge-bg)] font-display text-lg font-bold text-[var(--accent-primary)]">
-                      {profileData.monogram}
-                    </div>
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
-                        {profileData.name}
-                      </h3>
-                      <p className="font-mono-tech text-xs text-[var(--accent-primary)]">
-                        {profileData.title}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--text-secondary)]">
-                    {profileData.academicPeriod}
+              <span className="rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-3 py-1 font-mono text-[11px] text-[#C4B5FD]">
+                {identity.title}
+              </span>
+            </div>
+
+            <div className="space-y-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+              {identity.aboutParagraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="mt-7 border-t border-white/8 pt-5">
+              <p className="mb-3 font-mono text-xs uppercase tracking-wider text-white">
+                Core Technical Interests
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {identity.interests.map((interest) => (
+                  <span
+                    key={interest}
+                    className="rounded-lg border border-white/10 bg-[#08090D] px-3 py-1.5 text-xs font-medium text-white transition hover:border-[#38BDF8]/40"
+                  >
+                    {interest}
                   </span>
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-3.5">
-              <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5">
-                <GraduationCap
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
-                  aria-hidden="true"
-                />
-                <div>
-                  <div className="font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    Degree Program
-                  </div>
-                  <div className="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
-                    {profileData.degree}
-                  </div>
-                  <div className="text-xs text-[var(--text-secondary)]">
-                    {profileData.academicInstitution}
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5">
-                  <div className="flex items-center gap-1.5 font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    <BookOpen className="h-3 w-3 text-[var(--accent-secondary)]" aria-hidden="true" />
-                    Current Standing
-                  </div>
-                  <div className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-                    {profileData.currentSemester}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5">
-                  <div className="flex items-center gap-1.5 font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    <Award className="h-3 w-3 text-[var(--accent-violet)]" aria-hidden="true" />
-                    Current CGPA
-                  </div>
-                  <div className="mt-1 font-mono-tech text-sm font-bold text-[var(--accent-primary)]">
-                    {profileData.currentCgpa}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-emerald)]" aria-hidden="true" />
-                <div>
-                  <div className="font-mono-tech text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-                    Location
-                  </div>
-                  <div className="text-sm font-medium text-[var(--text-primary)]">
-                    Jamui, {profileData.location}
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </motion.div>
 
-          {/* Right Editorial Narrative + Pillar Grid */}
-          <div className="space-y-6 lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="surface-panel rounded-3xl p-6 sm:p-8"
-            >
-              <div className="mb-4 flex items-center gap-2 font-mono-tech text-xs tracking-wider text-[var(--accent-primary)] uppercase">
-                <Compass className="h-4 w-4" aria-hidden="true" />
-                Engineering Trajectory &amp; Career Direction
-              </div>
-              <div className="space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
-                {profileData.editorialBio.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            </motion.div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {profileData.aboutPillars.map((pillar, idx) => {
-                const style = ACCENT_MAP[pillar.accent];
-                return (
-                  <motion.div
-                    key={pillar.id}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, delay: idx * 0.06 }}
-                    className={`surface-panel surface-panel-interactive animated-border-card rounded-2xl p-5 ${style.border}`}
-                  >
-                    <div className="mb-3 flex items-center justify-between">
-                      <span className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)]">
-                        {pillar.label}
-                      </span>
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${style.iconBg}`}>
-                        {pillar.accent === 'emerald' ? (
-                          <Shield className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <Cpu className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {pillar.description}
+          {/* Right Highlight Cards Column */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {PROFILE_CARDS.map((card, index) => {
+              const Icon = card.icon;
+              return (
+                <motion.div
+                  key={card.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="surface-card surface-card-hover flex items-start gap-4 rounded-2xl p-5"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#08090D]">
+                    <Icon className={`h-5 w-5 ${card.accent}`} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                      {card.label}
                     </p>
-                  </motion.div>
-                );
-              })}
-            </div>
+                    <h3 className="mt-0.5 text-base font-bold text-white">{card.value}</h3>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">{card.sub}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

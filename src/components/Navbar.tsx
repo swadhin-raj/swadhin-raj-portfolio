@@ -1,60 +1,27 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { FileDown, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { profileData } from '../data/profile';
+import { Download, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+import { portfolioData, type PlaceholderDialogInfo } from '../data/portfolio';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { GitHubIcon } from './BrandIcons';
-import { ThemeToggle } from './ThemeToggle';
 
 const NAV_ITEMS = [
-  { id: 'hero', label: 'Home' },
+  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'neural-map', label: 'Neural Map' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-const TRACKED_SECTIONS = [
-  'hero',
-  'about',
-  'skills',
-  'neural-map',
-  'projects',
-  'experience',
-  'education',
-  'certifications',
-  'gallery',
-  'contact',
-] as const;
+interface NavbarProps {
+  onOpenPlaceholder: (info: PlaceholderDialogInfo) => void;
+}
 
-export function Navbar() {
-  const activeSection = useActiveSection(TRACKED_SECTIONS);
-  const [isScrolled, setIsScrolled] = useState(false);
+export function Navbar({ onOpenPlaceholder }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const activeSection = useActiveSection(NAV_ITEMS.map((item) => item.id));
 
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
-  const handleNavigate = (id: string) => {
+  const scrollToSection = (id: string) => {
     setMobileOpen(false);
     const target = document.getElementById(id);
     if (target) {
@@ -62,164 +29,147 @@ export function Navbar() {
     }
   };
 
-  const normalizedActive =
-    activeSection === 'certifications'
-      ? 'education'
-      : activeSection === 'gallery'
-        ? 'experience'
-        : activeSection;
+  const handleResumeClick = () => {
+    setMobileOpen(false);
+    if (portfolioData.identity.resumeUrl) {
+      const link = document.createElement('a');
+      link.href = portfolioData.identity.resumeUrl;
+      link.download = 'Swadhin_Raj_Resume.pdf';
+      link.click();
+      return;
+    }
+
+    onOpenPlaceholder({
+      title: 'Resume PDF Placeholder',
+      message: portfolioData.identity.resumePlaceholderNote,
+      configHint: 'shared/portfolioData.json -> identity.resumeUrl: "/resume.pdf"',
+    });
+  };
 
   return (
-    <header
-      className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] py-3 backdrop-blur-xl'
-          : 'bg-transparent py-4'
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand Identity */}
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigate('hero');
-          }}
-          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-primary)]"
+    <header className="sticky top-0 z-40 border-b border-white/8 bg-[#08090D]/80 backdrop-blur-xl">
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
+      >
+        {/* SR Personal Logo */}
+        <button
+          type="button"
+          onClick={() => scrollToSection('home')}
+          className="group flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-accent)] bg-[var(--bg-elevated)] font-display text-sm font-bold tracking-wider text-[var(--accent-primary)] shadow-sm transition-transform duration-200 group-hover:scale-105">
-            {profileData.monogram}
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-[#11131A] text-sm font-extrabold tracking-tight text-white shadow-[0_0_20px_-6px_rgba(139,92,246,0.75)] transition group-hover:border-[#38BDF8]">
+            {portfolioData.identity.brandMark}
+            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#38BDF8]" />
           </span>
-          <span className="flex flex-col">
-            <span className="font-display text-sm font-bold tracking-wide text-[var(--text-primary)] sm:text-base">
-              {profileData.name}
-            </span>
-            <span className="font-mono-tech text-[10px] tracking-widest text-[var(--text-secondary)] uppercase">
-              AI/ML Engineer
-            </span>
+          <span className="hidden text-sm font-bold tracking-tight text-white sm:inline">
+            SR<span className="text-[#8B5CF6]">.</span>
           </span>
-        </a>
+        </button>
 
-        {/* Desktop Pill Navigation */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] p-1.5 backdrop-blur-md lg:flex"
-        >
+        {/* Desktop Links */}
+        <ul className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
-            const isActive = normalizedActive === item.id;
+            const isActive = activeSection === item.id;
             return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigate(item.id);
-                }}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] ${
-                  isActive
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-[var(--border-accent)] bg-[var(--badge-bg)]"
-                  />
-                )}
-                {item.label}
-              </a>
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.id);
+                  }}
+                  className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8]"
+                    />
+                  ) : null}
+                </a>
+              </li>
             );
           })}
-        </nav>
+        </ul>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
-          {profileData.resumeUrl && (
-            <a
-              href={profileData.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-[var(--border-accent)] bg-[var(--badge-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--badge-text)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
-            >
-              <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-              Resume
-            </a>
-          )}
-
-          <a
-            href={profileData.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Swadhin Raj GitHub Profile"
-            title="GitHub Profile"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--accent-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+        {/* Actions */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleResumeClick}
+            className="hidden items-center gap-2 rounded-xl border border-[#8B5CF6]/40 bg-[#11131A] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#38BDF8] hover:bg-[#8B5CF6]/15 sm:inline-flex"
           >
-            <GitHubIcon className="h-4 w-4" />
-          </a>
-
-          <ThemeToggle />
+            <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
+            <span>Resume</span>
+            {!portfolioData.identity.resumeUrl ? (
+              <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                Slot
+              </span>
+            ) : null}
+          </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#11131A] text-white transition hover:border-[#8B5CF6]/50 md:hidden"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
-        {mobileOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+        {mobileOpen ? (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            aria-label="Mobile navigation"
-            className="mx-4 mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] p-4 shadow-xl backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#08090D] md:hidden"
           >
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex flex-col gap-1 px-4 py-4">
               {NAV_ITEMS.map((item) => {
-                const isActive = normalizedActive === item.id;
+                const isActive = activeSection === item.id;
                 return (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavigate(item.id);
+                      scrollToSection(item.id);
                     }}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? 'border border-[var(--border-accent)] bg-[var(--badge-bg)] text-[var(--accent-primary)]'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+                        ? 'border border-[#8B5CF6]/40 bg-[#11131A] text-white'
+                        : 'text-[#A1A1AA] hover:bg-[#11131A] hover:text-white'
                     }`}
                   >
                     {item.label}
                   </a>
                 );
               })}
-            </div>
-            {profileData.resumeUrl && (
-              <a
-                href={profileData.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-accent)] bg-[var(--badge-bg)] px-4 py-2.5 text-sm font-semibold text-[var(--badge-text)]"
+
+              <button
+                type="button"
+                onClick={handleResumeClick}
+                className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-4 py-2.5 text-sm font-semibold text-white"
               >
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                Download Resume
-              </a>
-            )}
-          </motion.nav>
-        )}
+                <Download className="h-4 w-4 text-[#38BDF8]" />
+                <span>
+                  Resume {!portfolioData.identity.resumeUrl ? '(Placeholder Slot)' : 'PDF'}
+                </span>
+              </button>
+            </div>
+          </motion.div>
+        ) : null}
       </AnimatePresence>
     </header>
   );

@@ -23,5 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# Local env files
+.env
+.env.*
+!.env.example
+
 # Vercel
 .vercel

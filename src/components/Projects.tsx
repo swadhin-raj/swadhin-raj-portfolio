@@ -1,46 +1,32 @@
-import { lazy, Suspense, useState } from 'react';
-import { projectsData } from '../data/projects';
-import type { ProjectItem } from '../types/portfolio';
+import { portfolioData, type PlaceholderDialogInfo } from '../data/portfolio';
 import { ProjectCard } from './ProjectCard';
 import { SectionHeader } from './SectionHeader';
 
-const ProjectCaseStudy = lazy(() =>
-  import('./ProjectCaseStudy').then((m) => ({ default: m.ProjectCaseStudy }))
-);
+interface ProjectsProps {
+  onOpenPlaceholder: (info: PlaceholderDialogInfo) => void;
+}
 
-export function Projects() {
-  const [activeCaseStudy, setActiveCaseStudy] = useState<ProjectItem | null>(null);
-
+export function Projects({ onOpenPlaceholder }: ProjectsProps) {
   return (
-    <section
-      id="projects"
-      className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 py-20 lg:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="scroll-mt-20 border-b border-white/8 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="04"
-          eyebrow="APPLIED SYSTEMS & CASE STUDIES"
-          title="Featured Engineering Projects."
-          subtitle="Applied machine learning and education-technology projects presented with interactive previews and transparent architectural case studies."
+          eyebrow="Featured Work"
+          title="Projects & Editable Blueprints"
+          description="Showcasing verified live work alongside clearly labeled editable placeholder cards ready for upcoming repository links and deployments."
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {projectsData.map((project) => (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {portfolioData.projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
-              onOpenCaseStudy={setActiveCaseStudy}
+              index={index}
+              onOpenPlaceholder={onOpenPlaceholder}
             />
           ))}
         </div>
       </div>
-
-      <Suspense fallback={null}>
-        <ProjectCaseStudy
-          project={activeCaseStudy}
-          onClose={() => setActiveCaseStudy(null)}
-        />
-      </Suspense>
     </section>
   );
 }

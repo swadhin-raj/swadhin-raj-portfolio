@@ -1,37 +1,33 @@
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: readonly string[]): string {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'hero');
+export function useActiveSection(sectionIds: readonly string[], offset = 130): string {
+  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'home');
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      let current = sectionIds[0] ?? 'home';
 
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
+        if (!element) continue;
+        const top = element.offsetTop - offset;
+        if (scrollY >= top) {
+          current = id;
         }
-      },
-      {
-        rootMargin: '-28% 0px -52% 0px',
-        threshold: [0.05, 0.2, 0.45],
       }
-    );
 
-    for (const el of elements) {
-      observer.observe(el);
-    }
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+        current = sectionIds[sectionIds.length - 1] ?? current;
+      }
 
-    return () => observer.disconnect();
-  }, [sectionIds]);
+      setActiveId(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [sectionIds, offset]);
 
   return activeId;
 }

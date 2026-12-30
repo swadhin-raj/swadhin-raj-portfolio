@@ -1,0 +1,214 @@
+{
+  "identity": {
+    "brandMark": "SR",
+    "name": "Swadhin Raj",
+    "headline": "Hi, I'm Swadhin Raj.",
+    "title": "Full Stack Developer | CSE (AI & ML) Student",
+    "typingRoles": [
+      "Developer",
+      "Problem Solver",
+      "Tech Enthusiast"
+    ],
+    "location": "India",
+    "shortIntro": "B.Tech CSE (AI & ML) undergraduate at Government Engineering College Jamui focused on full-stack web engineering, artificial intelligence, machine learning, and structured problem solving.",
+    "aboutParagraphs": [
+      "I am a Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Government Engineering College Jamui, affiliated with Bihar Engineering University.",
+      "Across full-stack web development and AI/ML exploration, I enjoy turning ideas into clean, reliable software systems — combining modern React and Express architectures with thoughtful UI craft and structured problem solving.",
+      "Alongside academic coursework, I gained industry exposure through an internship at InternMitra Pvt. Ltd. and contribute to campus technical culture as Media Lead at IGNITE Club, GEC Jamui."
+    ],
+    "interests": [
+      "Software Development",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Programming & Problem Solving",
+      "Full-Stack Architecture"
+    ],
+    "avatarUrl": null,
+    "avatarPlaceholderNote": "Profile Portrait Placeholder — add your photo to public/profile.jpg and set identity.avatarUrl in shared/portfolioData.json.",
+    "resumeUrl": null,
+    "resumePlaceholderNote": "Resume PDF Placeholder — place your PDF in public/resume.pdf and set identity.resumeUrl in shared/portfolioData.json."
+  },
+  "contact": {
+    "email": null,
+    "emailPlaceholderNote": "Email address placeholder — set contact.email in shared/portfolioData.json when ready. Visitors can use the validated contact form right here.",
+    "github": {
+      "label": "GitHub",
+      "url": "https://github.com/rajswadhin4-source",
+      "handle": "@rajswadhin4-source",
+      "isPlaceholder": false
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "url": null,
+      "handle": "[Placeholder — Add LinkedIn URL]",
+      "isPlaceholder": true,
+      "placeholderNote": "LinkedIn profile link is a placeholder until your official LinkedIn URL is provided."
+    },
+    "instagram": {
+      "label": "Instagram",
+      "url": null,
+      "handle": "[Placeholder — Add Instagram URL]",
+      "isPlaceholder": true,
+      "placeholderNote": "Instagram profile link is a placeholder until your official Instagram URL is provided."
+    }
+  },
+  "education": [
+    {
+      "id": "btech-gec-jamui",
+      "degree": "B.Tech in Computer Science and Engineering (AI & ML)",
+      "institution": "Government Engineering College Jamui",
+      "university": "Bihar Engineering University",
+      "location": "Jamui, Bihar, India",
+      "period": "2024 – 2028",
+      "status": "Currently in 4th Semester",
+      "metricLabel": "Current CGPA",
+      "metricValue": "7.78",
+      "highlights": [
+        "Focused on Data Structures, Algorithms, Full-Stack Web Engineering, and Machine Learning foundations.",
+        "Active campus contributor serving as Media Lead at IGNITE Club, GEC Jamui."
+      ]
+    },
+    {
+      "id": "class-12",
+      "degree": "Senior Secondary (Class 12)",
+      "institution": "Higher Secondary Education",
+      "university": null,
+      "location": "Bihar, India",
+      "period": "2023",
+      "status": "Completed",
+      "metricLabel": "Percentage",
+      "metricValue": "87%",
+      "highlights": [
+        "Completed higher secondary academics prior to B.Tech admission."
+      ]
+    },
+    {
+      "id": "class-10",
+      "degree": "Secondary (Class 10)",
+      "institution": "Secondary School Education",
+      "university": null,
+      "location": "Bihar, India",
+      "period": "2021",
+      "status": "Completed",
+      "metricLabel": "Percentage",
+      "metricValue": "91%",
+      "highlights": [
+        "Strong foundational performance across Mathematics and Science."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "internmitra",
+      "role": "Intern",
+      "organization": "InternMitra Pvt. Ltd.",
+      "type": "Internship",
+      "period": "Verified Experience (Dates Placeholder)",
+      "location": "India",
+      "summary": "Completed an internship engagement at InternMitra Pvt. Ltd., building practical familiarity with software workflows and collaborative engineering practices.",
+      "tags": ["Internship", "Software Workflows", "Industry Exposure"],
+      "isPlaceholderPeriod": true
+    },
+    {
+      "id": "ignite-club",
+      "role": "Media Lead",
+      "organization": "IGNITE Club, Government Engineering College Jamui",
+      "type": "Campus Leadership",
+      "period": "Ongoing / Academic Tenure",
+      "location": "GEC Jamui • Bihar Engineering University",
+      "summary": "Leading digital media communication, visual presentation, and event coverage initiatives for IGNITE Club at Government Engineering College Jamui under Bihar Engineering University.",
+      "tags": ["Leadership", "Media Strategy", "Campus Community", "GEC Jamui"],
+      "isPlaceholderPeriod": true
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "frontend",
+      "title": "Frontend Development",
+      "description": "Responsive interfaces, component systems, and fluid motion design.",
+      "skills": ["React.js", "Tailwind CSS", "HTML5", "CSS3", "TypeScript", "Framer Motion"]
+    },
+    {
+      "id": "backend",
+      "title": "Backend Development",
+      "description": "Server-side APIs, validation pipelines, and environment-safe services.",
+      "skills": ["Node.js", "Express.js", "REST APIs", "Serverless Functions"]
+    },
+    {
+      "id": "languages",
+      "title": "Programming Languages",
+      "description": "Core programming foundations across systems, web, and ML workflows.",
+      "skills": ["Python", "Java", "C", "JavaScript"]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "description": "Document modeling and persistent backend application storage.",
+      "skills": ["MongoDB", "Mongoose", "Schema Design"]
+    },
+    {
+      "id": "tools",
+      "title": "Tools & Technologies",
+      "description": "Version control, cloud platforms, containers, and modern build tooling.",
+      "skills": ["Git & GitHub", "Docker", "AWS", "Google Cloud", "Vite"]
+    },
+    {
+      "id": "aiml",
+      "title": "AI & Machine Learning",
+      "description": "Model development, deep learning exploration, and generative AI APIs.",
+      "skills": ["Machine Learning", "Deep Learning", "Generative AI", "PyTorch", "Scikit-learn", "Gemini API"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-student-performance-predictor",
+      "title": "AI Student Performance Predictor",
+      "category": "AI / Machine Learning",
+      "isPlaceholder": false,
+      "description": "An intelligent web system built to analyze academic indicators, study consistency, and attendance signals to assess student readiness tiers and risk levels visually.",
+      "technologies": ["HTML", "CSS", "JavaScript", "Chart.js", "Scikit-learn Workflow"],
+      "githubUrl": "https://github.com/rajswadhin4-source/ai-student",
+      "liveUrl": "https://rajswadhin4-source.github.io/ai-student/",
+      "previewKind": "analytics",
+      "highlights": [
+        "3-step interactive assessment workflow across academics and study behavior",
+        "Automated readiness tiering and risk signal visualization via Chart.js"
+      ]
+    },
+    {
+      "id": "placeholder-fullstack-app",
+      "title": "[Placeholder Project 01] — Full-Stack Web Application",
+      "category": "Editable Placeholder",
+      "isPlaceholder": true,
+      "description": "Editable placeholder slot reserved for Swadhin Raj's upcoming React, Express.js, and MongoDB project. Replace title, stack, screenshot, and URLs in shared/portfolioData.json.",
+      "technologies": ["React.js", "Node.js", "Express.js", "MongoDB"],
+      "githubUrl": null,
+      "liveUrl": null,
+      "previewKind": "fullstack",
+      "highlights": [
+        "Placeholder architecture slot — edit in shared/portfolioData.json",
+        "No fabricated metrics, user counts, or live endpoints included"
+      ]
+    },
+    {
+      "id": "placeholder-ai-ml-system",
+      "title": "[Placeholder Project 02] — AI / ML Engineering Project",
+      "category": "Editable Placeholder",
+      "isPlaceholder": true,
+      "description": "Editable placeholder slot reserved for an upcoming Artificial Intelligence or Machine Learning build. Add verified model details, repository link, and demo link once ready.",
+      "technologies": ["Python", "PyTorch", "Scikit-learn", "FastAPI / Express"],
+      "githubUrl": null,
+      "liveUrl": null,
+      "previewKind": "neural",
+      "highlights": [
+        "Placeholder ML slot — edit in shared/portfolioData.json",
+        "Prepared for real benchmark screenshots and repository links"
+      ]
+    }
+  ],
+  "assistant": {
+    "name": "Raj's AI Assistant",
+    "modelId": "gemini-helium",
+    "welcomeMessage": "Hello! I'm Raj's AI Assistant. Ask me about Swadhin Raj's education at GEC Jamui, internship at InternMitra Pvt. Ltd., IGNITE Club leadership, technical skills, or projects."
+  }
+}
