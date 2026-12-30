@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
-const portfolioFileUrl = new URL('../../shared/portfolioData.json', import.meta.url);
+const require = createRequire(import.meta.url);
+const portfolioData = require('../../shared/portfolioData.json');
 
 export function loadPortfolioData() {
-  const raw = readFileSync(portfolioFileUrl, 'utf8');
-  return JSON.parse(raw);
+  return portfolioData;
 }
 
 /**
